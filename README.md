@@ -89,6 +89,12 @@ Install dependencies for Fedora/CentOS systems:
 yum install autoconf automake libtool make popt-devel xz
 ```
 
+Install dependencies for SLES/openSUSE systems:
+
+```
+zypper install autoconf automake libtool make popt-devel xz
+```
+
 Compilation (`autoreconf` is optional if you obtained source from tarball):
 ```
 cd logrotate-X.Y.Z
