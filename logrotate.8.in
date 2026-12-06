@@ -36,6 +36,13 @@ large numbers of log files.  It allows automatic rotation, compression,
 removal, and mailing of log files.  Each log file may be handled daily,
 weekly, monthly, or when it grows too large.
 .P
+With numbered rotation and \fBrotate 2\fR, for example, an existing
+\fIapp.log.1\fR becomes \fIapp.log.2\fR and the current \fIapp.log\fR
+becomes \fIapp.log.1\fR.  Any previous \fIapp.log.2\fR is discarded.
+Other directives can change this behavior.  For example, \fBdateext\fR
+uses date suffixes and \fBcopytruncate\fR copies the log before truncating
+it in place.
+.P
 Normally, \fBlogrotate\fR is run as a daily cron job (or by
 \fIlogrotate.timer\fR when using \fBsystemd\fR(1)).  It will not modify
 a log more than once in one day unless the criterion for that log is
