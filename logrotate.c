@@ -1661,7 +1661,9 @@ static int findNeedRotating(const struct logInfo *log, unsigned logNum, int forc
                        if not yet rotated this month and today is the last day of the month */
                     state->doRotate = (days >= 31) ||
                                       (days >= 1 && (unsigned)now.tm_mday == log->monthday) ||
-                                      (days >= 1 && last_day_of_month(&now));
+                                      (last_day_of_month(&now) &&
+                                       (now.tm_mon != state->lastRotated.tm_mon ||
+                                        now.tm_year != state->lastRotated.tm_year));
                 }
                 if (!state->doRotate) {
                     message(MESS_DEBUG, "  log does not need rotating "
