@@ -1105,7 +1105,14 @@ static int compressLogFile(const char *name, const struct logInfo *log, const st
         return 1;
     }
 
-    fsync(outFile);
+    if (fsync(outFile)) {
+        message(MESS_ERROR, "error syncing %s: %s\n", compressedName, strerror(errno));
+        close(inFile);
+        close(outFile);
+        unlink(compressedName);
+        free(compressedName);
+        return 1;
+    }
 
     setAtimeMtime(outFile, compressedName, sb);
 
@@ -1428,8 +1435,12 @@ static int copyTruncate(const char *currLog, const char *saveLog, const struct s
         message(MESS_DEBUG, "truncating %s\n", currLog);
 
         if (!debug) {
-            if (fdsave >= 0)
-                fsync(fdsave);
+            if (fdsave >= 0 && fsync(fdsave)) {
+                message(MESS_ERROR, "error syncing %s: %s\n", saveLog,
+                        strerror(errno));
+                unlink(saveLog);
+                goto fail;
+            }
             if (ftruncate(fdcurr, 0)) {
                 message(MESS_ERROR, "error truncating %s: %s\n", currLog,
                         strerror(errno));

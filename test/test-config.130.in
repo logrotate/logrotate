@@ -1,0 +1,12 @@
+create
+
+"&DIR&/app.log" {
+    rotate 1
+    compress
+    create
+}
+
+"&DIR&/copy.log" {
+    rotate 1
+    copytruncate
+}
