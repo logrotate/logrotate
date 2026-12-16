@@ -3479,7 +3479,7 @@ int main(int argc, const char **argv)
             "Don't do anything, just test and print debug messages", NULL},
         {"force", 'f', 0, &force, 0, "Force file rotation", NULL},
         {"mail", 'm', POPT_ARG_STRING, &mailCommand, 0,
-            "Command to send mail (instead of `" DEFAULT_MAIL_COMMAND "')",
+            "Command to send mail (instead of '" DEFAULT_MAIL_COMMAND "')",
             "command"},
         {"state", 's', POPT_ARG_STRING, &stateFile, 0,
             "Path of state file",
