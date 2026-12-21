@@ -1,0 +1,6 @@
+&DIR&/test*.log {
+    daily
+    rotate -1
+    compress
+    delaycompress
+}

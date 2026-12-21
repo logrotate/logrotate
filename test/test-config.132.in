@@ -1,0 +1,14 @@
+&DIR&/teste.log &DIR&/teste.log.x {
+    daily
+    rotate -1
+    addextension .x
+    nocompress
+}
+
+&DIR&/testf.log-20000103 &DIR&/testf.log {
+    daily
+    dateext
+    dateformat -%Y%m%d
+    rotate 2
+    nocompress
+}
