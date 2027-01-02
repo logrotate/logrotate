@@ -2044,8 +2044,18 @@ static int prerotateSingleLog(const struct logInfo *log, unsigned logNum,
 
     /* Adjust "now" if we want yesterday's date */
     if (log->flags & LOG_FLAG_DATEYESTERDAY) {
-        now.tm_hour = 12; /* set hour to noon to work around DST issues */
-        now.tm_mday = now.tm_mday - 1;
+        struct tm yesterday = now;
+
+        yesterday.tm_hour = 12; /* set hour to noon to work around DST issues */
+        yesterday.tm_mday = yesterday.tm_mday - 1;
+        yesterday.tm_isdst = -1;
+        mktime(&yesterday);
+
+        /* Keep the current time of day on yesterday's date. */
+        now.tm_year = yesterday.tm_year;
+        now.tm_mon = yesterday.tm_mon;
+        now.tm_mday = yesterday.tm_mday;
+        now.tm_isdst = -1;
         mktime(&now);
     }
 
